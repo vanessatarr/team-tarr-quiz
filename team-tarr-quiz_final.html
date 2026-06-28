@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Tarr | About You</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF8F4;
+    --charcoal: #1C1C1C;
+    --mid: #6B6B6B;
+    --border: #E0DDD8;
+    --red: #C0392B;
+    --red-light: #FBEAE8;
+    --yellow: #B8860B;
+    --yellow-light: #FDF8E8;
+    --green: #2E7D4F;
+    --green-light: #EAF4EE;
+    --blue: #1A5276;
+    --blue-light: #EBF2F8;
+    --accent: #2E7D4F;
+    --accent-light: #EAF4EE;
+    --radius: 12px;
+  }
+
+  body {
+    background: var(--cream);
+    font-family: 'Inter', sans-serif;
+    color: var(--charcoal);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 48px;
+  }
+
+  .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 32px;
+    margin-top: 8px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    padding: 32px 28px;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  /* INTRO */
+  .intro-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+
+  .intro-body {
+    color: var(--mid);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  .field-label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+    display: block;
+    color: var(--charcoal);
+  }
+
+  .field-label span { color: var(--mid); font-weight: 400; }
+
+  input[type="text"], input[type="email"] {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: var(--charcoal);
+    background: var(--cream);
+    outline: none;
+    margin-bottom: 20px;
+    transition: border-color 0.2s;
+  }
+
+  input[type="text"]:focus, input[type="email"]:focus {
+    border-color: var(--accent);
+  }
+
+  input::placeholder { color: #BDBAB4; }
+
+  /* PROGRESS */
+  .progress-label {
+    font-size: 12px;
+    color: var(--mid);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  /* QUESTION */
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 24px;
+  }
+
+  /* OPTIONS */
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+
+  .option {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #fff;
+  }
+
+  .option:hover { border-color: var(--accent); background: var(--accent-light); }
+
+  .option.selected { border-color: var(--accent); background: var(--accent-light); }
+
+  .option-letter {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--mid);
+    padding-top: 2px;
+    min-width: 14px;
+  }
+
+  .option.selected .option-letter { color: var(--accent); }
+
+  .option-text {
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--charcoal);
+  }
+
+  /* BUTTONS */
+  .btn-row { display: flex; gap: 10px; }
+
+  .btn {
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.2s, background 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    flex: 1;
+  }
+
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-primary:not(:disabled):hover { opacity: 0.88; }
+
+  .btn-back {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--mid);
+    padding: 13px 18px;
+  }
+
+  .btn-back:hover { border-color: var(--mid); }
+
+  .time-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--mid);
+    margin-top: 14px;
+  }
+
+  /* RESULTS */
+  .result-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 600;
+    margin: 0 auto 20px;
+  }
+
+  .result-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .result-type {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  .bars { margin-bottom: 24px; }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .bar-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    width: 14px;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+
+  .bar-pct {
+    font-size: 12px;
+    color: var(--mid);
+    width: 34px;
+    text-align: right;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .tag {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: var(--charcoal);
+  }
+
+  .how-to-box {
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+
+  .how-to-box h3 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .how-to-box p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .secondary-section {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+
+  .secondary-label {
+    font-size: 12px;
+    color: var(--mid);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  .secondary-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .secondary-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .secondary-info { font-size: 14px; }
+  .secondary-info strong { display: block; font-weight: 600; }
+  .secondary-info span { color: var(--mid); font-size: 13px; }
+
+  .thankyou-note {
+    font-size: 13px;
+    color: var(--mid);
+    text-align: center;
+    margin-top: 20px;
+    line-height: 1.5;
+  }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="brand">Team Tarr</div>
+
+<div class="card" id="screen-intro">
+  <h1 class="intro-heading">Know your colour</h1>
+  <p class="intro-body">This short quiz will help you work out your natural working style, based on the four colour types. Understanding yours can help you figure out how you communicate, what motivates you, and where you naturally shine. There are no right or wrong answers. Just pick the one that sounds most like you.</p>
+  <label class="field-label" for="name">Your name *</label>
+  <input type="text" id="name" placeholder="Full name" autocomplete="name">
+  <label class="field-label" for="email">Your email <span>(optional)</span></label>
+  <input type="email" id="email" placeholder="email@example.com" autocomplete="email">
+  <p style="font-size:12px;color:var(--mid);margin-bottom:16px;line-height:1.5;">Your name and email are collected solely to share your results with Vanessa Tarr (Team Tarr). They are stored in a private Google Sheet and not shared with anyone else.</p>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="start-btn" onclick="startQuiz()">Begin questionnaire &rarr;</button>
+  </div>
+  <p class="time-note">Takes about 3 to 4 minutes &middot; 12 questions</p>
+</div>
+
+<div class="card hidden" id="screen-question">
+  <p class="progress-label" id="progress-label"></p>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  <p class="question-text" id="question-text"></p>
+  <div class="options" id="options-container"></div>
+  <div class="btn-row">
+    <button class="btn btn-back" id="back-btn" onclick="goBack()">Back</button>
+    <button class="btn btn-primary" id="next-btn" disabled onclick="goNext()">Next</button>
+  </div>
+</div>
+
+<div class="card hidden" id="screen-result">
+  <div id="result-avatar" class="result-avatar"></div>
+  <p class="result-name" id="result-name"></p>
+  <p class="result-type" id="result-type"></p>
+  <div class="bars" id="result-bars"></div>
+  <div class="tags" id="result-tags"></div>
+  <div class="how-to-box" id="result-howto"></div>
+  <div class="secondary-section" id="result-secondary"></div>
+
+</div>
+
+<script>
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxGhZrBGFtbQO9PLT_rcQHWGZA3Oi5ueSwNyVtbwT_YhGwF2HHZ55Sqeq0I1-XXgr67cQ/exec";
+
+const QUESTIONS = [
+  {
+    text: "In a group project, which role do you naturally fall into?",
+    options: [
+      { letter: "A", text: "Keeping things moving and making decisions when needed", colour: "R" },
+      { letter: "B", text: "Bringing energy and keeping everyone enthusiastic", colour: "Y" },
+      { letter: "C", text: "Making sure everyone feels included and supported", colour: "G" },
+      { letter: "D", text: "Organising the details and keeping track of progress", colour: "B" }
+    ]
+  },
+  {
+    text: "When someone gives you feedback, you prefer it to be:",
+    options: [
+      { letter: "A", text: "Straight to the point with no padding", colour: "R" },
+      { letter: "B", text: "Encouraging and focused on what went well too", colour: "Y" },
+      { letter: "C", text: "Thoughtful and delivered with care", colour: "G" },
+      { letter: "D", text: "Specific and backed up with examples", colour: "B" }
+    ]
+  },
+  {
+    text: "You have a new goal to work toward. What do you do first?",
+    options: [
+      { letter: "A", text: "Start straight away and adjust as I go", colour: "R" },
+      { letter: "B", text: "Talk it through with someone and get excited about it", colour: "Y" },
+      { letter: "C", text: "Think carefully about how it fits with everything else", colour: "G" },
+      { letter: "D", text: "Research it thoroughly before taking any action", colour: "B" }
+    ]
+  },
+  {
+    text: "When something feels uncertain or risky, you tend to:",
+    options: [
+      { letter: "A", text: "Back your instincts and go for it", colour: "R" },
+      { letter: "B", text: "Focus on the exciting possibilities and dive in", colour: "Y" },
+      { letter: "C", text: "Stick with what has worked before", colour: "G" },
+      { letter: "D", text: "Weigh it up carefully before deciding", colour: "B" }
+    ]
+  },
+  {
+    text: "In conversation, which feels most like you?",
+    options: [
+      { letter: "A", text: "I say what I think and keep it concise", colour: "R" },
+      { letter: "B", text: "I enjoy a good chat and love sharing stories", colour: "Y" },
+      { letter: "C", text: "I listen more than I talk and think before speaking", colour: "G" },
+      { letter: "D", text: "I ask questions until I fully understand something", colour: "B" }
+    ]
+  },
+  {
+    text: "When things get stressful, you are most likely to:",
+    options: [
+      { letter: "A", text: "Focus on what needs doing and get on with it", colour: "R" },
+      { letter: "B", text: "Lean on the people around me for energy and support", colour: "Y" },
+      { letter: "C", text: "Keep things calm and try not to let it affect others", colour: "G" },
+      { letter: "D", text: "Step back and think it through before acting", colour: "B" }
+    ]
+  },
+  {
+    text: "What do you enjoy most about being an ambassador?",
+    options: [
+      { letter: "A", text: "Seeing the results of my efforts", colour: "R" },
+      { letter: "B", text: "Connecting with new people and sharing something I love", colour: "Y" },
+      { letter: "C", text: "The relationships I build over time", colour: "G" },
+      { letter: "D", text: "Knowing the product inside out and being someone people trust for information", colour: "B" }
+    ]
+  },
+  {
+    text: "When something goes wrong or you make a mistake, you tend to:",
+    options: [
+      { letter: "A", text: "Move on quickly and focus on fixing it", colour: "R" },
+      { letter: "B", text: "Talk it through with someone and shake it off", colour: "Y" },
+      { letter: "C", text: "Worry about how it might have affected others", colour: "G" },
+      { letter: "D", text: "Analyse what went wrong so it does not happen again", colour: "B" }
+    ]
+  },
+  {
+    text: "When you make a commitment, you tend to:",
+    options: [
+      { letter: "A", text: "Say yes and work out how to make it happen", colour: "R" },
+      { letter: "B", text: "Say yes with genuine excitement and mean it", colour: "Y" },
+      { letter: "C", text: "Follow through quietly and reliably without fuss", colour: "G" },
+      { letter: "D", text: "Take time to decide, but follow through completely once I do", colour: "B" }
+    ]
+  },
+  {
+    text: "If you disagreed with a decision that had been made, you would:",
+    options: [
+      { letter: "A", text: "Say so directly and explain why", colour: "R" },
+      { letter: "B", text: "Talk it over with others to see how they feel", colour: "Y" },
+      { letter: "C", text: "Mention it quietly and then support the group", colour: "G" },
+      { letter: "D", text: "Look into it further and come back with a reasoned view", colour: "B" }
+    ]
+  },
+  {
+    text: "When you talk about the brand, people would describe you as:",
+    options: [
+      { letter: "A", text: "Confident and clear about what it does", colour: "R" },
+      { letter: "B", text: "Enthusiastic and genuinely excited to share it", colour: "Y" },
+      { letter: "C", text: "Warm and honest in how you talk about it", colour: "G" },
+      { letter: "D", text: "Knowledgeable and thorough when explaining it", colour: "B" }
+    ]
+  },
+  {
+    text: "Where do you get most of your energy?",
+    options: [
+      { letter: "A", text: "Achieving something and seeing it pay off", colour: "R" },
+      { letter: "B", text: "Being around people and having good conversations", colour: "Y" },
+      { letter: "C", text: "Feeling settled, trusted, and part of something stable", colour: "G" },
+      { letter: "D", text: "Learning something new or solving a tricky problem", colour: "B" }
+    ]
+  }
+];
+
+// Shuffle options on load so no colour is always in position A
+QUESTIONS.forEach(q => {
+  q.options.sort(() => Math.random() - 0.5);
+  q.options.forEach((o, i) => o.letter = "ABCD"[i]);
+});
+
+const PROFILES = {
+  R: {
+    label: "Red",
+    title: "Red",
+    tagline: "Results-driven. Direct and decisive. Takes initiative.",
+    tags: ["Results-driven", "Direct & decisive", "Competitive", "Takes initiative"],
+    colour: "var(--red)",
+    lightColour: "var(--red-light)",
+    textColour: "var(--red)",
+    howto: "Be direct and brief. Lead with outcomes and results. Let them take ownership and make decisions. Give them challenges, not just tasks.",
+    secondary: {
+      Y: "With your Yellow secondary, you bring drive and charisma. You move fast and bring people with you.",
+      G: "With your Green secondary, you're driven but considerate. You push for results without leaving people behind.",
+      B: "With your Blue secondary, you're results-focused and thorough. You act decisively but check your work."
+    }
+  },
+  Y: {
+    label: "Yellow",
+    title: "Yellow",
+    tagline: "Enthusiastic. People-focused. Inspires energy in others.",
+    tags: ["Enthusiastic", "People-focused", "Creative", "Spontaneous"],
+    colour: "var(--yellow)",
+    lightColour: "var(--yellow-light)",
+    textColour: "var(--yellow)",
+    howto: "Keep it upbeat and collaborative. Share the vision and the excitement. Give them variety and the chance to connect with people. Recognise them publicly.",
+    secondary: {
+      R: "With your Red secondary, you're energetic and action-oriented. You spark ideas and run with them.",
+      G: "With your Green secondary, you're warm and enthusiastic. You build relationships and lift the room.",
+      B: "With your Blue secondary, you're creative but considered. You love ideas and want to get them right."
+    }
+  },
+  G: {
+    label: "Green",
+    title: "Green",
+    tagline: "Steady. Warm. Builds trust through consistency.",
+    tags: ["Warm", "Steady", "Loyal", "Relationship-focused"],
+    colour: "var(--green)",
+    lightColour: "var(--green-light)",
+    textColour: "var(--green)",
+    howto: "Be patient and personal. Explain how things affect them and the people they care about. Avoid pressure and sudden change. They deliver consistently when they feel secure.",
+    secondary: {
+      R: "With your Red secondary, you're warm and reliable but can act when you need to.",
+      Y: "With your Yellow secondary, you're supportive and sociable. People love being around you.",
+      B: "With your Blue secondary, you're careful and considered. You do things properly and kindly."
+    }
+  },
+  B: {
+    label: "Blue",
+    title: "Blue",
+    tagline: "Analytical. Quality-focused. Values accuracy and expertise.",
+    tags: ["Analytical", "Detail-focused", "Precise", "Quality-driven"],
+    colour: "var(--blue)",
+    lightColour: "var(--blue-light)",
+    textColour: "var(--blue)",
+    howto: "Give them the facts and the data. Avoid vague claims. Let them ask questions and take their time. They'll commit fully once they're confident in what they're doing.",
+    secondary: {
+      R: "With your Red secondary, you're precise and purposeful. You think it through and then act.",
+      Y: "With your Yellow secondary, you're curious and communicative. You love learning and sharing what you know.",
+      G: "With your Green secondary, you're thorough and caring. You want to get it right and look after people."
+    }
+  }
+};
+
+let userName = "";
+let userEmail = "";
+let answers = [];
+let currentQ = 0;
+let selectedOption = null;
+
+function startQuiz() {
+  const nameInput = document.getElementById("name").value.trim();
+  if (!nameInput) { document.getElementById("name").focus(); return; }
+  userName = nameInput;
+  userEmail = document.getElementById("email").value.trim();
+  answers = [];
+  currentQ = 0;
+  document.getElementById("screen-intro").classList.add("hidden");
+  document.getElementById("screen-question").classList.remove("hidden");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentQ];
+  document.getElementById("progress-label").textContent = `Question ${currentQ + 1} of ${QUESTIONS.length}`;
+  document.getElementById("progress-fill").style.width = `${(currentQ / QUESTIONS.length) * 100}%`;
+  document.getElementById("question-text").textContent = q.text;
+
+  const container = document.getElementById("options-container");
+  container.innerHTML = "";
+  selectedOption = answers[currentQ] !== undefined ? answers[currentQ] : null;
+
+  q.options.forEach((opt, i) => {
+    const div = document.createElement("div");
+    div.className = "option" + (selectedOption === i ? " selected" : "");
+    div.innerHTML = `<span class="option-letter">${opt.letter}</span><span class="option-text">${opt.text}</span>`;
+    div.addEventListener("click", () => selectOption(i));
+    container.appendChild(div);
+  });
+
+  const nextBtn = document.getElementById("next-btn");
+  nextBtn.disabled = selectedOption === null;
+  nextBtn.textContent = currentQ === QUESTIONS.length - 1 ? "See my results \u2192" : "Next";
+
+  document.getElementById("back-btn").style.display = currentQ === 0 ? "none" : "";
+}
+
+function selectOption(i) {
+  selectedOption = i;
+  answers[currentQ] = i;
+  document.querySelectorAll(".option").forEach((el, idx) => {
+    el.classList.toggle("selected", idx === i);
+  });
+  document.getElementById("next-btn").disabled = false;
+}
+
+function goBack() {
+  if (currentQ > 0) { currentQ--; renderQuestion(); }
+}
+
+function goNext() {
+  if (selectedOption === null) return;
+  answers[currentQ] = selectedOption;
+  if (currentQ < QUESTIONS.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  const counts = { R: 0, Y: 0, G: 0, B: 0 };
+  answers.forEach((ansIdx, qIdx) => {
+    const colour = QUESTIONS[qIdx].options[ansIdx].colour;
+    counts[colour]++;
+  });
+
+  const total = QUESTIONS.length;
+  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1] || Math.random() - 0.5);
+  const primary = sorted[0][0];
+  const secondary = sorted[1][0];
+
+  const profile = PROFILES[primary];
+  const secProfile = PROFILES[secondary];
+
+  document.getElementById("screen-question").classList.add("hidden");
+  document.getElementById("screen-result").classList.remove("hidden");
+
+  // Avatar
+  const avatar = document.getElementById("result-avatar");
+  avatar.style.background = profile.lightColour;
+  avatar.style.color = profile.textColour;
+  avatar.textContent = profile.label[0];
+
+  // Name and type
+  document.getElementById("result-name").textContent = `${userName}'s profile`;
+  const typeEl = document.getElementById("result-type");
+  typeEl.textContent = profile.title;
+  typeEl.style.color = profile.textColour;
+
+  // Bars
+  const barsEl = document.getElementById("result-bars");
+  const barColours = { R: "var(--red)", Y: "var(--yellow)", G: "var(--green)", B: "var(--blue)" };
+  const barLabels = { R: "Red", Y: "Yellow", G: "Green", B: "Blue" };
+  barsEl.innerHTML = Object.entries(counts).map(([col, cnt]) => {
+    const pct = Math.round((cnt / total) * 100);
+    return `<div class="bar-row">
+      <span class="bar-label" style="color:${barColours[col]}">${barLabels[col][0]}</span>
+      <div class="bar-track"><div class="bar-fill" style="background:${barColours[col]};width:${pct}%"></div></div>
+      <span class="bar-pct">${pct}%</span>
+    </div>`;
+  }).join("");
+
+  // Tags
+  const tagsEl = document.getElementById("result-tags");
+  tagsEl.innerHTML = profile.tags.map(t => `<span class="tag">${t}</span>`).join("");
+
+  // How to work with
+  const howtoEl = document.getElementById("result-howto");
+  howtoEl.style.background = profile.lightColour;
+  howtoEl.innerHTML = `<h3 style="color:${profile.textColour}">How to work with <span id="howto-name"></span></h3><p>${profile.howto}</p>`;
+  document.getElementById("howto-name").textContent = userName;
+
+  // Secondary
+  const secEl = document.getElementById("result-secondary");
+  const secNote = profile.secondary[secondary] || `Your secondary colour is ${secProfile.title}.`;
+  secEl.innerHTML = `
+    <p class="secondary-label">Secondary style</p>
+    <div class="secondary-pill">
+      <div class="secondary-dot" style="background:${secProfile.lightColour};color:${secProfile.textColour}">${secProfile.label[0]}</div>
+      <div class="secondary-info">
+        <strong style="color:${secProfile.textColour}">${secProfile.title}</strong>
+        <span>${Math.round((sorted[1][1] / total) * 100)}% of responses</span>
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--mid);margin-top:12px;line-height:1.6">${secNote}</p>
+  `;
+
+  // Send results
+  sendResults(userName, userEmail, counts, primary, secondary, profile, secProfile, secNote);
+}
+
+function sanitise(val) {
+  if (typeof val !== "string") return val;
+  return val.replace(/^[=+\-@]/, "'$&");
+}
+
+function sendResults(name, email, counts, primary, secondary, profile, secProfile, secNote) {
+  const total = QUESTIONS.length;
+  const summary = Object.entries(counts).map(([c, n]) => `${PROFILES[c].title}: ${Math.round((n/total)*100)}%`).join(", ");
+  const howToText = `How to work with ${name}: ${profile.howto}`;
+  const secondaryText = `Secondary ${secProfile.title}: ${secNote}`;
+
+  const payload = {
+    name: sanitise(name),
+    email: sanitise(email),
+    primary_colour: PROFILES[primary].title,
+    secondary_colour: PROFILES[secondary].title,
+    breakdown: sanitise(summary),
+    how_to_work_with: sanitise(howToText),
+    secondary_note: sanitise(secondaryText),
+    timestamp: new Date().toISOString()
+  };
+
+  answers.forEach((ansIdx, qIdx) => {
+    const opt = QUESTIONS[qIdx].options[ansIdx];
+    payload[`q${qIdx + 1}_colour`] = opt.colour;
+    payload[`q${qIdx + 1}_answer`] = sanitise(opt.text);
+  });
+
+  if (WEBHOOK_URL) {
+    fetch(WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  }
+
+  console.log("Team Tarr result:", payload);
+}
+
+document.getElementById("name").addEventListener("keydown", e => {
+  if (e.key === "Enter") startQuiz();
+});
+</script>
+</body>
+</html>
